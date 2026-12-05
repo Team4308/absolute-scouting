@@ -12,6 +12,7 @@
     "build:dashboard": "turbo run build --filter=@scouting/dashboard",
     "start:server": "turbo run start --filter=@scouting/server",
     "start:dashboard": "turbo run start --filter=@scouting/dashboard",
+    "start:mobile": "turbo run start --filter=@scouting/mobile",
     "typecheck": "turbo run typecheck",
     "lint": "turbo run lint"
   },
