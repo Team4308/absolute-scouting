@@ -2,7 +2,19 @@
   "name": "absolute-scouting",
   "version": "1.0.0",
   "description": "",
-  "scripts": {},
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:server": "turbo run dev --filter=@scouting/server",
+    "dev:dashboard": "turbo run dev --filter=@scouting/dashboard",
+    "dev:mobile": "turbo run dev --filter=@scouting/mobile",
+    "build": "turbo run build",
+    "build:server": "turbo run build --filter=@scouting/server",
+    "build:dashboard": "turbo run build --filter=@scouting/dashboard",
+    "start:server": "turbo run start --filter=@scouting/server",
+    "start:dashboard": "turbo run start --filter=@scouting/dashboard",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -10,7 +22,7 @@
     "packageManager": {
       "name": "pnpm",
       "version": "12.26.0",
-      "onFail": "download"
+      "onFail": "error"
     }
   },
   "packageManager": "pnpm@12.26.0",
