@@ -36,7 +36,6 @@
   },
   "scripts": {
     "dev": "expo start --go",
-    "start": "expo start --no-dev --minify",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint"
   },
