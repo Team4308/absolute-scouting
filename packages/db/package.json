@@ -1,0 +1,30 @@
+{
+  "name": "@scouting/db",
+  "version": "1.0.0",
+  "description": "",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate",
+    "migrate": "tsx --env-file=.env src/migrate.ts",
+    "studio": "drizzle-kit studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "drizzle-orm": "1.0.0-rc.6",
+    "postgres": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "drizzle-kit": "1.0.0-rc.6",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

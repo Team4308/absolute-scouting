@@ -1,6 +1,5 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalEnv": ["PORT", "DATABASE_URL", "API_PUBLIC_URL"],
   "tasks": {
     "dev": { "cache": false, "persistent": true },
     "build": {

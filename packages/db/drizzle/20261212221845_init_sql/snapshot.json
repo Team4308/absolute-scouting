@@ -1,0 +1,826 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f869e3b7-caa7-41d5-9700-276db599757b",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "alliance"
+      ],
+      "writes": [
+        "s|enum|public.alliance",
+        "n|enum|public.alliance",
+        "e|enum|public.alliance",
+        "n|type|public.alliance"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "comp_level"
+      ],
+      "writes": [
+        "s|enum|public.comp_level",
+        "n|enum|public.comp_level",
+        "e|enum|public.comp_level",
+        "n|type|public.comp_level"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "event_teams"
+      ],
+      "writes": [
+        "s|tbl|public.event_teams",
+        "n|tbl|public.event_teams",
+        "e|tbl|public.event_teams",
+        "n|rel|public.event_teams",
+        "n|type|public.event_teams",
+        "n|rel|public.event_teams_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "events"
+      ],
+      "writes": [
+        "s|tbl|public.events",
+        "n|tbl|public.events",
+        "e|tbl|public.events",
+        "n|rel|public.events",
+        "n|type|public.events",
+        "n|rel|public.events_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "match_entries"
+      ],
+      "writes": [
+        "s|tbl|public.match_entries",
+        "n|tbl|public.match_entries",
+        "e|tbl|public.match_entries",
+        "n|rel|public.match_entries",
+        "n|type|public.match_entries",
+        "n|rel|public.match_entries_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.alliance"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "matches"
+      ],
+      "writes": [
+        "s|tbl|public.matches",
+        "n|tbl|public.matches",
+        "e|tbl|public.matches",
+        "n|rel|public.matches",
+        "n|type|public.matches",
+        "n|rel|public.matches_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.comp_level"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "teams"
+      ],
+      "writes": [
+        "s|tbl|public.teams",
+        "n|tbl|public.teams",
+        "e|tbl|public.teams",
+        "n|rel|public.teams",
+        "n|type|public.teams",
+        "n|rel|public.teams_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "match_entries",
+        "match_entries_eventKey_index"
+      ],
+      "writes": [
+        "s|idx|public.match_entries_eventKey_index",
+        "n|idx|public.match_entries_eventKey_index",
+        "e|idx|public.match_entries_eventKey_index",
+        "n|rel|public.match_entries_eventKey_index"
+      ],
+      "reads": [
+        "n|tbl|public.match_entries",
+        "n|sch|public",
+        "n|col|public.match_entries.eventKey"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "match_entries",
+        "match_entries_teamNumber_index"
+      ],
+      "writes": [
+        "s|idx|public.match_entries_teamNumber_index",
+        "n|idx|public.match_entries_teamNumber_index",
+        "e|idx|public.match_entries_teamNumber_index",
+        "n|rel|public.match_entries_teamNumber_index"
+      ],
+      "reads": [
+        "n|tbl|public.match_entries",
+        "n|sch|public",
+        "n|col|public.match_entries.teamNumber"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "match_entries",
+        "match_entries_receivedAt_index"
+      ],
+      "writes": [
+        "s|idx|public.match_entries_receivedAt_index",
+        "n|idx|public.match_entries_receivedAt_index",
+        "e|idx|public.match_entries_receivedAt_index",
+        "n|rel|public.match_entries_receivedAt_index"
+      ],
+      "reads": [
+        "n|tbl|public.match_entries",
+        "n|sch|public",
+        "n|col|public.match_entries.receivedAt"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "matches",
+        "matches_eventKey_index"
+      ],
+      "writes": [
+        "s|idx|public.matches_eventKey_index",
+        "n|idx|public.matches_eventKey_index",
+        "e|idx|public.matches_eventKey_index",
+        "n|rel|public.matches_eventKey_index"
+      ],
+      "reads": [
+        "n|tbl|public.matches",
+        "n|sch|public",
+        "n|col|public.matches.eventKey"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "event_teams"
+      ],
+      "writes": [
+        "s|fk|public.event_teams.event_teams_eventKey_events_eventKey_fkey",
+        "n|fk|public.event_teams.event_teams_eventKey_events_eventKey_fkey",
+        "e|fk|public.event_teams.event_teams_eventKey_events_eventKey_fkey",
+        "n|con|public.event_teams.event_teams_eventKey_events_eventKey_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.event_teams",
+        "n|sch|public",
+        "n|tbl|public.events",
+        "n|sch|public",
+        "n|col|public.event_teams.eventKey",
+        "n|col|public.events.eventKey",
+        "e|uniqueness|public.events.eventKey"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "event_teams"
+      ],
+      "writes": [
+        "s|fk|public.event_teams.event_teams_teamNumber_teams_teamNumber_fkey",
+        "n|fk|public.event_teams.event_teams_teamNumber_teams_teamNumber_fkey",
+        "e|fk|public.event_teams.event_teams_teamNumber_teams_teamNumber_fkey",
+        "n|con|public.event_teams.event_teams_teamNumber_teams_teamNumber_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.event_teams",
+        "n|sch|public",
+        "n|tbl|public.teams",
+        "n|sch|public",
+        "n|col|public.event_teams.teamNumber",
+        "n|col|public.teams.teamNumber",
+        "e|uniqueness|public.teams.teamNumber"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "matches"
+      ],
+      "writes": [
+        "s|fk|public.matches.matches_eventKey_events_eventKey_fkey",
+        "n|fk|public.matches.matches_eventKey_events_eventKey_fkey",
+        "e|fk|public.matches.matches_eventKey_events_eventKey_fkey",
+        "n|con|public.matches.matches_eventKey_events_eventKey_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.matches",
+        "n|sch|public",
+        "n|tbl|public.events",
+        "n|sch|public",
+        "n|col|public.matches.eventKey",
+        "n|col|public.events.eventKey",
+        "e|uniqueness|public.events.eventKey"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "event_teams",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "events",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "match_entries",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "matches",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "teams",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "alliance",
+      "values": [
+        "red",
+        "blue"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "comp_level",
+      "values": [
+        "pm",
+        "qm",
+        "ef",
+        "qf",
+        "sf",
+        "f"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "event_teams",
+      "name": "eventKey",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "event_teams",
+      "name": "teamNumber",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "events",
+      "name": "eventKey",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "events",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "events",
+      "name": "season",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "events",
+      "name": "startDate",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "eventKey",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "matchKey",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "teamNumber",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "alliance",
+      "type": "alliance",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "scoutName",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "data",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "clientCreatedAt",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "receivedAt",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "matches",
+      "name": "matchKey",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "matches",
+      "name": "eventKey",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "matches",
+      "name": "compLevel",
+      "type": "comp_level",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "matches",
+      "name": "red",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "matches",
+      "name": "blue",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "teams",
+      "name": "teamNumber",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "teams",
+      "name": "nickname",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "teams",
+      "name": "updatedAt",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "match_entries_eventKey_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "eventKey",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "match_entries_teamNumber_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "teamNumber",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "match_entries_receivedAt_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "receivedAt",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "matches",
+      "name": "matches_eventKey_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "eventKey",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "event_teams",
+      "name": "event_teams_eventKey_events_eventKey_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "eventKey"
+      ],
+      "schemaTo": "public",
+      "tableTo": "events",
+      "columnsTo": [
+        "eventKey"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "event_teams",
+      "name": "event_teams_teamNumber_teams_teamNumber_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "teamNumber"
+      ],
+      "schemaTo": "public",
+      "tableTo": "teams",
+      "columnsTo": [
+        "teamNumber"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "matches",
+      "name": "matches_eventKey_events_eventKey_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "eventKey"
+      ],
+      "schemaTo": "public",
+      "tableTo": "events",
+      "columnsTo": [
+        "eventKey"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "event_teams",
+      "name": "event_teams_pkey",
+      "columns": [
+        "eventKey",
+        "teamNumber"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "events",
+      "name": "events_pkey",
+      "columns": [
+        "eventKey"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "match_entries",
+      "name": "match_entries_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "matches",
+      "name": "matches_pkey",
+      "columns": [
+        "matchKey"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "teams",
+      "name": "teams_pkey",
+      "columns": [
+        "teamNumber"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    }
+  ]
+}
