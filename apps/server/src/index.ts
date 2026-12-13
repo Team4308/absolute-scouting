@@ -1,7 +1,7 @@
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 
-const PORT = process.env.PORT ? parseInt(process.env.PORT) : 3000;
+const PORT = parseInt(process.env.PORT);
 const app = new Hono();
 
 app.get("/", (c) => {
