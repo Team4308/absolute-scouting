@@ -12,5 +12,14 @@ catalog:
 
   "@trpc/server": ^11.36.3
   "@trpc/client": ^11.36.3
+  "@trpc/tanstack-react-query": ^11.36.3
+  "@tanstack/react-query": ^5.108.7
+
+  # Set by the Expo SDK: change these together with apps/mobile's Expo version.
+  react: 19.3.0
+  react-dom: 19.3.0
+  "@types/react": ~19.3.0
+  "@types/react-dom": ~19.3.0
 
   "zod": ^4.6.7
+  superjson: ^2.2.7

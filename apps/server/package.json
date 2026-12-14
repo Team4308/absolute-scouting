@@ -10,7 +10,10 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.3",
+    "@hono/trpc-server": "^0.4.2",
+    "@scouting/api": "workspace:*",
     "@scouting/db": "workspace:*",
+    "@trpc/server": "catalog:",
     "hono": "^4.13.16",
     "zod": "catalog:"
   },

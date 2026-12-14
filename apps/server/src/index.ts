@@ -1,12 +1,26 @@
 import { serve } from "@hono/node-server";
+import { trpcServer } from "@hono/trpc-server";
+import { appRouter, createContext } from "@scouting/api";
+import { createDb } from "@scouting/db";
 import { Hono } from "hono";
 
 const PORT = parseInt(process.env.PORT);
+const db = createDb(process.env.DATABASE_URL);
 const app = new Hono();
 
-app.get("/", (c) => {
-  return c.text("Hello Hono!");
-});
+app.use(
+  "/trpc/*",
+  trpcServer({
+    endpoint: "/trpc",
+    router: appRouter,
+    createContext: () => createContext({ db }),
+    onError: ({ path, error }) => {
+      if (error.code === "INTERNAL_SERVER_ERROR") {
+        console.error(`tRPC error on ${path ?? "<no path>"}:`, error);
+      }
+    },
+  })
+);
 
 serve(
   {
