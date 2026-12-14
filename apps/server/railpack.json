@@ -2,14 +2,10 @@
   "$schema": "https://schema.railpack.com",
   "steps": {
     "build": {
-      "commands": [
-        "pnpm build:server",
-        "echo 'export PATH=\"/mise/shims:$PATH\"' >> /etc/profile",
-        "echo 'export PATH=\"/mise/shims:$PATH\"' >> /etc/bash.bashrc"
-      ]
+      "commands": ["pnpm build:server"]
     }
   },
   "deploy": {
-    "startCommand": "node --max-old-space-size=128 apps/server/dist/index.js"
+    "startCommand": "echo 'export PATH=/mise/shims:$PATH' >> /etc/profile; node --max-old-space-size=128 apps/server/dist/index.js"
   }
 }
