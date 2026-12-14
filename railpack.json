@@ -1,6 +1,12 @@
 {
   "$schema": "https://schema.railpack.com",
-  "deploy": {
-    "paths": ["/mise/shims"]
+  "steps": {
+    "build": {
+      "commands": [
+        "...",
+        "echo 'export PATH=\"/mise/shims:$PATH\"' >> /etc/profile",
+        "echo 'export PATH=\"/mise/shims:$PATH\"' >> /etc/bash.bashrc"
+      ]
+    }
   }
 }
