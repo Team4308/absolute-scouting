@@ -3,10 +3,13 @@
   "steps": {
     "build": {
       "commands": [
-        "...",
+        "pnpm build:server",
         "echo 'export PATH=\"/mise/shims:$PATH\"' >> /etc/profile",
         "echo 'export PATH=\"/mise/shims:$PATH\"' >> /etc/bash.bashrc"
       ]
     }
+  },
+  "deploy": {
+    "startCommand": "node --max-old-space-size=128 apps/server/dist/index.js"
   }
 }

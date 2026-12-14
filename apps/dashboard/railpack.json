@@ -1,0 +1,11 @@
+{
+  "$schema": "https://schema.railpack.com",
+  "steps": {
+    "build": {
+      "commands": ["pnpm build:dashboard"]
+    }
+  },
+  "deploy": {
+    "startCommand": "NODE_OPTIONS=\"--max-old-space-size=128\" ./apps/dashboard/node_modules/.bin/next start apps/dashboard/"
+  }
+}
