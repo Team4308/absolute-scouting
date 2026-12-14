@@ -3,10 +3,13 @@ import { trpcServer } from "@hono/trpc-server";
 import { appRouter, createContext } from "@scouting/api";
 import { createDb } from "@scouting/db";
 import { Hono } from "hono";
+import { cors } from "hono/cors";
 
 const PORT = parseInt(process.env.PORT);
 const db = createDb(process.env.DATABASE_URL);
 const app = new Hono();
+
+app.use("*", cors({ origin: "*" }));
 
 app.use(
   "/trpc/*",
